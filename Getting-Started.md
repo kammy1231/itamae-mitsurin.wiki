@@ -9,7 +9,7 @@ $ rake -T
 
 ## environments
 Create an environment attribute to read in JSON
-- env-example.json
+- environments/env-example.json
 ```
 {
  "environments": {
@@ -27,9 +27,9 @@ Create an environment attribute to read in JSON
 }
 ```
 
-## nodes
+## node attribute
 To create a node attribute to read in JSON
-- node-example.json
+- nodes/node-example.json
 ```
 {
   "environments": {
@@ -45,7 +45,7 @@ To create a node attribute to read in JSON
   }
 }
 ```
-## recipe attributes
+## recipe attribute
 To create a recipe attribute to read in JSON
 - site-cookbooks/layer/httpd/attributes/default.json
 ```
