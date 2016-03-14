@@ -4,7 +4,7 @@
 $ mkdir [project-dir]
 $ cd [project-dir]
 $ manaita init
-$ Rake -T
+$ rake -T
 ```
 
 ## environments
@@ -41,6 +41,18 @@ To create a node attribute to read in JSON
       "label": [
         "type=node-example"
       ]
+    }
+  }
+}
+```
+## recipe attributes
+To create a recipe attribute to read in JSON
+- site-cookbooks/layer/httpd/attributes/default.json
+```
+{
+  "attributes": {
+    "httpd": {
+      "ServerName": "kammy"
     }
   }
 }
