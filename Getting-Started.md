@@ -9,7 +9,7 @@ $ Rake -T
 
 ## environments
 Create an environment attribute to read in JSON
-example:
+- example:
 ```
 {
  "environment": {
