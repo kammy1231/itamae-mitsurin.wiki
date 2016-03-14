@@ -7,7 +7,8 @@ $ manaita init
 $ rake -T
 ```
 
-## environments
+## Node Attributes
+- environments
 Create an environment attribute to read in JSON
 - environments/env-example.json
 ```
@@ -27,7 +28,7 @@ Create an environment attribute to read in JSON
 }
 ```
 
-## node attribute
+- node
 To create a node attribute to read in JSON
 - nodes/node-example.json
 ```
@@ -45,7 +46,7 @@ To create a node attribute to read in JSON
   }
 }
 ```
-## recipe attribute
+- recipe
 To create a recipe attribute to read in JSON
 - site-cookbooks/layer/httpd/attributes/default.json
 ```
