@@ -101,6 +101,7 @@ itamae process ...
 - Results example of attribute has been applied
 - tmp-nodes/node-example.server.json
 ```
+$ cat tmp-nodes/node-example.server.json
 {
   "attributes": {
     "httpd": {
