@@ -8,6 +8,8 @@ $ rake -T
 ```
 
 ## Node Attributes
+Attribute of the application order, recipes , environment , node.
+Attribute is most priority of that is node JSON.
 - environments
 Create an environment attribute to read in JSON
 - environments/env-example.json
@@ -46,7 +48,7 @@ To create a node attribute to read in JSON
   }
 }
 ```
-- recipe
+- recipes
 To create a recipe attribute to read in JSON
 - site-cookbooks/layer/httpd/attributes/default.json
 ```
