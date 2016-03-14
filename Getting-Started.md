@@ -19,12 +19,10 @@ $ gem install itamae-mitsurin
 ```
 
 ## Initial setup
-
 ```
 $ mkdir [project-dir]
 $ cd [project-dir]
 $ manaita init
-$ rake -T
 ```
 
 ## Node Attributes
@@ -71,6 +69,7 @@ To create a node attribute to read in JSON
   }
 }
 ```
+
 - recipes
 To create a recipe attribute to read in JSON
 - site-cookbooks/a_layer/httpd/attributes/default.json
@@ -89,6 +88,7 @@ To create a recipe attribute to read in JSON
 $ rake -T
 rake itamae:node-example  # Itamae to node-example.server
 ```
+
 - Run itamae task
 ```
 $ rake itamae:node-example
