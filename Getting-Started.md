@@ -83,9 +83,43 @@ To create a recipe attribute to read in JSON
   }
 }
 ```
+
+- Task list
+```
+$ rake -T
+rake itamae:node-example  # Itamae to node-example.server
+```
+- Run itamae task
+```
+$ rake itamae:node-example
+Run Itamae to "node-example.server"
+Role List to ""
+Run List to "_base, httpd"
+bundle exec itamae ssh -h node-example.server -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/node-example.server.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
+```
 - Results example of attribute has been applied
+- tmp-nodes/node-example.server.json
 ```
 {
-  "environ
+  "attributes": {
+    "httpd": {
+      "ServerName": "kammy"
+    },
+    "docker": {
+      "label": [
+        "type=node-example"
+      ]
+    }
+  },
+  "environments": {
+    "ssh_port": "22",
+    "ssh_user": "ec2-user",
+    "ssh_key": "amazonaws.pem",
+    "set": "env-example",
+    "hostname": "node-example.server"
+  },
+  "run_list": [
+    "recipe[httpd]"
+  ]
 }
 ```
