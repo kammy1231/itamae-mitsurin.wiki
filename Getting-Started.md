@@ -55,6 +55,9 @@ To create a node attribute to read in JSON
 - nodes/node-example.json
 ```
 {
+  "run_list": [
+    "recipe[httpd]"
+  ],
   "environments": {
     "set": "env-example",
     "hostname": "node-example.example.com"
