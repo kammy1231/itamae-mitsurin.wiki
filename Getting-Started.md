@@ -1,3 +1,23 @@
+## Installation
+
+Add this line to your Gemfile:
+
+```ruby
+gem 'itamae-mitsurin'
+```
+
+And then execute:
+
+```
+$ bundle
+```
+
+Or install it yourself as:
+
+```
+$ gem install itamae-mitsurin
+```
+
 ## Initial setup
 
 ```
