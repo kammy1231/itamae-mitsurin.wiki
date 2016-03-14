@@ -18,7 +18,7 @@ Or install it yourself as:
 $ gem install itamae-mitsurin
 ```
 
-## Initial setup
+## New project
 ```
 $ mkdir [project-dir]
 $ cd [project-dir]
