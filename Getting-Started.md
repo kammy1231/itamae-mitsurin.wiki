@@ -96,6 +96,7 @@ Run Itamae to "node-example.server"
 Role List to ""
 Run List to "_base, httpd"
 bundle exec itamae ssh -h node-example.server -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/node-example.server.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
+itamae process ...
 ```
 - Results example of attribute has been applied
 - tmp-nodes/node-example.server.json
@@ -122,4 +123,14 @@ bundle exec itamae ssh -h node-example.server -u ec2-user -p 22 -i keys/amazonaw
     "recipe[httpd]"
   ]
 }
+```
+
+- Node you run the itamae will spec is executable
+$ rake spec:node-example
+Run Serverspec to "node-example.server"
+Run List to "_base, httpd"
+No examples found.
+
+Finished in 0.00024 seconds (files took 0.22334 seconds to load)
+0 examples, 0 failures
 ```
