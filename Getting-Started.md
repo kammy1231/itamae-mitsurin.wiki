@@ -80,3 +80,9 @@ To create a recipe attribute to read in JSON
   }
 }
 ```
+- Results example of attribute has been applied
+```
+{
+  "environ
+}
+```
