@@ -12,8 +12,7 @@ Create an environment attribute to read in JSON
 - env-example.json
 ```
 {
- "environment": {
-    "set": "instance",
+ "environments": {
     "ssh_port": "22",
     "ssh_user": "ec2-user",
     "ssh_key": "amazonaws.pem"
@@ -21,7 +20,26 @@ Create an environment attribute to read in JSON
   "attributes": {
     "docker": {
       "label": [
-        "type=environment"
+        "type=nil"
+      ]
+    }
+  }
+}
+```
+
+## nodes
+To create a node attribute to read in JSON
+- node-example.json
+```
+{
+  "environments": {
+    "set": "env-example",
+    "hostname": "node-example.example.com"
+  },
+  "attributes": {
+    "docker": {
+      "label": [
+        "type=node-example"
       ]
     }
   }
