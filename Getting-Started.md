@@ -73,7 +73,7 @@ To create a node attribute to read in JSON
 ```
 - recipes
 To create a recipe attribute to read in JSON
-- site-cookbooks/layer/httpd/attributes/default.json
+- site-cookbooks/a_layer/httpd/attributes/default.json
 ```
 {
   "attributes": {
@@ -125,7 +125,9 @@ itamae process ...
 }
 ```
 
-- Node you run the itamae will spec is executable
+## Serverspec
+- Node you run the itamae will Serverspec is executable
+```
 $ rake spec:node-example
 Run Serverspec to "node-example.server"
 Run List to "_base, httpd"
