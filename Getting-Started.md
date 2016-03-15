@@ -128,6 +128,7 @@ $ cat tmp-nodes/node-example.server.json
 
 ## Serverspec
 - Node you run the itamae will Serverspec is executable
+- specfile: site-cookbooks/a_layer/httpd/spec/default_spec.rb
 ```
 $ rake spec:node-example
 Run Serverspec to "node-example.server"
