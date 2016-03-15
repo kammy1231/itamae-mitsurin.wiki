@@ -35,7 +35,7 @@ $ manaita create cookbook [layer] [cookbook]
 `a_layer_recipes -> b_layer_recipes -> c_layer_recipes -> z_itamae_recipes`
 
 ## Node Attributes
-Attribute of the application order, recipes , environment , node.  
+Attribute of the application order, `recipes -> recipes -> environment -> node` 
 Attribute is most priority of that is node JSON.
 - environments
 Create an environment attribute to read in JSON
