@@ -30,8 +30,9 @@ $ manaita init
 $ manaita create cookbook [layer] [cookbook]
 ```
 - Layer is to control the attributes of the order of application
-- Example: create to  `a_layer , b_layer , c_layer , z_itamae`
-- In the case of the example is `a_layer_recipes -> b_layer_recipes -> c_layer_recipes -> z_itamae_recipes`
+- Example: create to `a_layer , b_layer , c_layer , z_itamae`
+- In the case of the example is
+`a_layer_recipes -> b_layer_recipes -> c_layer_recipes -> z_itamae_recipes`
 
 ## Node Attributes
 Attribute of the application order, recipes , environment , node.  
