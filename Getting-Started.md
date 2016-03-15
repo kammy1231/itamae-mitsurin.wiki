@@ -25,6 +25,13 @@ $ cd [project-dir]
 $ manaita init
 ```
 
+## New cookbook
+```
+$ manaita create cookbook [layer] [cookbook]
+```
+- Layer is to control the attributes of the order of application
+example: a_layer -> b_layer -> c_layer
+
 ## Node Attributes
 Attribute of the application order, recipes , environment , node.  
 Attribute is most priority of that is node JSON.
