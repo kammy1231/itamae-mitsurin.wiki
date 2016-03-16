@@ -1,6 +1,6 @@
 ## Custom Resources
 - aws_ebs_volume
-```
+```ruby
 aws_ebs_volume "ebs volume sample" do
   action [:create, :attach]
   region "ap-northeast-1"
@@ -10,10 +10,10 @@ aws_ebs_volume "ebs volume sample" do
   size 20
   instance_id node['ec2']['instance-id']
 end
-```ruby
+```
 
 - aws_route53_rrset
-```
+```ruby
 aws_route53_rrset "route53 rrset sample" do
   action :create
   region "ap-northeast-1"
@@ -23,10 +23,10 @@ aws_route53_rrset "route53 rrset sample" do
   ttl     300
   value   "10.0.0.1"
 end
-```ruby
+```
 
 - aws_route53_rrset_alias
-```
+```ruby
 aws_route53_rrset_alias "route53 alias sample" do
   action :create
   region "ap-northeast-1"
@@ -38,10 +38,10 @@ aws_route53_rrset_alias "route53 alias sample" do
   alias_target true
   dns_name "dualstack.adelb-000000.ap-northeast-1.elb.amazonaws.com."
 end
-```ruby
+```
 
 - aws_ec2_instance(pre)
-```
+```ruby
 aws_ec2_instance "ec2 instance sample pre" do
   action :create
   name "node01"
@@ -56,4 +56,4 @@ aws_ec2_instance "ec2 instance sample pre" do
   iam_instance_profile "web-proxy"
   tags [ {"product" => "staging"}, {"created" => "kammy"} ]
 end
-```ruby
+```
