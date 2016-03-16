@@ -56,4 +56,4 @@ aws_ec2_instance "ec2 instance sample pre" do
   iam_instance_profile "web-proxy"
   tags [ {"product" => "staging"}, {"created" => "kammy"} ]
 end
-```
+```ruby
