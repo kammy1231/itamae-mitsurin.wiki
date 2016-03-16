@@ -13,6 +13,8 @@ end
 ```
 
 - aws_route53_rrset
+- require: `region, hosted_zone_id, type, value`
+- option: `ttl, weight, failover, health_check_id, traffic_policy_instance_id`
 ```ruby
 aws_route53_rrset "route53 rrset sample" do
   action :create
@@ -54,6 +56,6 @@ aws_ec2_instance "ec2 instance sample pre" do
   volume_size 10
   subnet_id "subnet-aab95XXX"
   iam_instance_profile "web-proxy"
-  tags [ {"product" => "staging"}, {"created" => "kammy"} ]
+  tags [ {"key" => "value"}, {"created" => "kammy"} ]
 end
 ```
