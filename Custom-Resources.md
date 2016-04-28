@@ -14,7 +14,7 @@ end
 
 - aws_route53_rrset
 - require: `region, hosted_zone_id, type, value`
-- option: `ttl, weight, failover, health_check_id, traffic_policy_instance_id`
+- option: `ttl, failover, health_check_id, traffic_policy_instance_id`
 ```ruby
 aws_route53_rrset "route53 rrset sample" do
   action :create
@@ -23,7 +23,7 @@ aws_route53_rrset "route53 rrset sample" do
   name    "node01.kammy.com."
   type    "A"
   ttl     300
-  value   "10.0.0.1"
+  value   "10.0.0.1" # String or Array
 end
 ```
 
