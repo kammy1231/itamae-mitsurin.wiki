@@ -39,8 +39,8 @@ In the case of the example is
 ```
 aws configure
 ```
-- or
-```site-cookbooks/_base/_base/recipes/default.rb
+- or: into site-cookbooks/_base/_base/recipes/default.rb
+```
 Aws.config.update({
   region: "ap-northeast-1",
   credentials: Aws::Credentials.new(
