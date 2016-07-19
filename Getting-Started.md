@@ -34,6 +34,21 @@ $ manaita create cookbook [layer] [cookbook]
 In the case of the example is  
 `a_layer_recipes -> b_layer_recipes -> c_layer_recipes -> z_itamae_recipes`
 
+## Use AWS resouces
+- using awscli
+```
+aws configure
+```
+- or
+```site-cookbooks/_base/_base/recipes/default.rb
+Aws.config.update({
+  region: "ap-northeast-1",
+  credentials: Aws::Credentials.new(
+    'AKIAIYBJHGOGZ4CXXXXX',
+    '0DeI0H3waRNNYF/XXXXXXXXXXXXXXXXXXXXXX'
+)})
+```
+
 ## Node Attributes
 Attribute of the application order, `recipes -> recipes -> environment -> node`   
 Attribute is most priority of that is node JSON.
