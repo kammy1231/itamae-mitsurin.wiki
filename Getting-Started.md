@@ -54,7 +54,7 @@ Attribute of the application order, `recipes -> recipes -> environment -> node`
 Attribute is most priority of that is node JSON.
 - environments
 Create an environment attribute to read in JSON
-- environments/env-example.json
+- environments/env.json
 ```
 {
  "environments": {
@@ -62,10 +62,10 @@ Create an environment attribute to read in JSON
     "ssh_user": "ec2-user",
     "ssh_key": "amazonaws.pem"
   },
-  "attributes": {
+  "run_list": {
     "docker": {
       "label": [
-        "type=nil"
+        "type=swarm"
       ]
     }
   }
@@ -74,22 +74,20 @@ Create an environment attribute to read in JSON
 
 - node
 To create a node attribute to read in JSON
-- nodes/node-example.json
+- nodes/node-ex.json
 ```
 {
   "run_list": [
     "recipe[httpd]"
   ],
   "environments": {
-    "set": "env-example",
-    "hostname": "node-example.example.com"
+    "set": "env",
+    "hostname": "node-ex.example.com"
   },
-  "attributes": {
-    "docker": {
-      "label": [
-        "type=node-example"
-      ]
-    }
+  "docker": {
+    "label": [
+      "type=swarm"
+    ]
   }
 }
 ```
@@ -99,10 +97,8 @@ To create a recipe attribute to read in JSON
 - site-cookbooks/a_layer/httpd/attributes/default.json
 ```
 {
-  "attributes": {
-    "httpd": {
-      "ServerName": "kammy"
-    }
+  "httpd": {
+    "ServerName": "kammy"
   }
 }
 ```
