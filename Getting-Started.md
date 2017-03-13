@@ -20,8 +20,8 @@ $ gem install itamae-mitsurin
 
 ## New project
 ```
-$ mkdir [project-dir]
-$ cd [project-dir]
+$ mkdir -p project-dir/logs
+$ cd project-dir
 $ manaita init
 ```
 
