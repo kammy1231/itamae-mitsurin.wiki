@@ -96,7 +96,7 @@ Attributes is most priority of that is nodes.
 }
 ```
 
-### How to Change Target
+_How to Change Target_
 - You can select a directory under the `nodes` as a target
 ```
 $ ls nodes/sample
@@ -107,14 +107,14 @@ rake itamae:node # Itamae to node.example.com
 rake itamae:all # Itamae to all nodes
 ```
 
-### Show Task list
+_Show Task list_
 ```
 $ rake -T
 rake itamae:node # Itamae to node.example.com
 rake itamae:all # Itamae to all nodes
 ```
 
-### Run itamae task
+_Run itamae task_
 ```
 $ rake itamae:node
 Run Itamae to "node.example.com"
@@ -122,7 +122,8 @@ Run List to "_base, docker"
 bundle exec itamae ssh -h node.example.com -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/sample/node.example.com.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
 itamae process ...
 ```
-- Results example of attribute has been applied
+
+_Results example of attribute has been applied_
 - tmp-nodes/node.example.com
 ```
 $ cat tmp-nodes/node.example.com.json
