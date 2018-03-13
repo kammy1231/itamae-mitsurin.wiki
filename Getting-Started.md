@@ -44,8 +44,8 @@ aws configure
 Aws.config.update({
   region: "ap-northeast-1",
   credentials: Aws::Credentials.new(
-    'AKIAIYBJHGOGZ4CXXXXX',
-    '0DeI0H3waRNNYF/XXXXXXXXXXXXXXXXXXXXXX'
+    'your access key',
+    'your secret'
 )})
 ```
 
