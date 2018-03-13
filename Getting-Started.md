@@ -20,7 +20,7 @@ $ gem install itamae-mitsurin
 
 ## New project
 ```
-$ mkdir -p project-dir/logs
+$ mkdir -p project-dir
 $ cd project-dir
 $ manaita init
 ```
@@ -50,7 +50,7 @@ Aws.config.update({
 ```
 
 ## Node Attributes
-Attribute of the application order, `recipes -> recipes -> environment -> node`   
+Attribute of the application order, `recipes <-> recipes -> environments -> nodes`   
 Attribute is most priority of that is node JSON.
 - environments
 Create an environment attribute to read in JSON
@@ -62,43 +62,37 @@ Create an environment attribute to read in JSON
     "ssh_user": "ec2-user",
     "ssh_key": "amazonaws.pem"
   },
-  "run_list": {
-    "docker": {
-      "label": [
-        "type=swarm"
-      ]
-    }
+  "docker": {
+    "type": "from environments"
   }
 }
 ```
 
-- node
+- nodes
 To create a node attribute to read in JSON
-- nodes/node-ex.json
+- nodes/node.example.com.json
 ```
 {
   "run_list": [
-    "recipe[httpd]"
+    "recipe[docker]"
   ],
   "environments": {
     "set": "env",
-    "hostname": "node-ex.example.com"
+    "hostname": "node.example.com"
   },
   "docker": {
-    "label": [
-      "type=swarm"
-    ]
+    "type": "from nodes"
   }
 }
 ```
 
 - recipes
 To create a recipe attribute to read in JSON
-- site-cookbooks/a_layer/httpd/attributes/default.json
+- site-cookbooks/a_layer/docker/attributes/default.json
 ```
 {
-  "httpd": {
-    "ServerName": "kammy"
+  "docker": {
+    "type": "from recipes"
   }
 }
 ```
@@ -106,53 +100,45 @@ To create a recipe attribute to read in JSON
 - Task list
 ```
 $ rake -T
-rake itamae:node-example  # Itamae to node-example.server
+rake itamae:node # Itamae to node.example.com
 ```
 
 - Run itamae task
 ```
-$ rake itamae:node-example
-Run Itamae to "node-example.server"
-Role List to ""
-Run List to "_base, httpd"
-bundle exec itamae ssh -h node-example.server -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/node-example.server.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
+$ rake itamae:node
+Run Itamae to "node.example.com"
+Run List to "_base, docker"
+bundle exec itamae ssh -h node.example.com -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/node.example.com.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
 itamae process ...
 ```
 - Results example of attribute has been applied
-- tmp-nodes/node-example.server.json
+- tmp-nodes/node.example.com
 ```
-$ cat tmp-nodes/node-example.server.json
+$ cat tmp-nodes/node.example.com.json
 {
-  "attributes": {
-    "httpd": {
-      "ServerName": "kammy"
-    },
-    "docker": {
-      "label": [
-        "type=node-example"
-      ]
-    }
+  "docker": {
+    "type": "from nodes"
   },
   "environments": {
     "ssh_port": "22",
     "ssh_user": "ec2-user",
     "ssh_key": "amazonaws.pem",
-    "set": "env-example",
-    "hostname": "node-example.server"
+    "set": "env",
+    "hostname": "node.example.com"
   },
   "run_list": [
-    "recipe[httpd]"
+    "recipe[docker]"
   ]
 }
 ```
 
 ## Serverspec
 - Node you run the itamae will Serverspec is executable
-- specfile: site-cookbooks/a_layer/httpd/spec/default_spec.rb
+- specfile: site-cookbooks/a_layer/docker/spec/default_spec.rb
 ```
 $ rake spec:node-example
-Run Serverspec to "node-example.server"
-Run List to "_base, httpd"
+Run Serverspec to "node.example.com"
+Run List to "_base, docker"
 No examples found.
 
 Finished in 0.00024 seconds (files took 0.22334 seconds to load)
