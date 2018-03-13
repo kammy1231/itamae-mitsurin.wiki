@@ -39,6 +39,7 @@ In the case of the example is
 ```
 aws configure
 ```
+
 - or: into site-cookbooks/_base/_base/recipes/default.rb
 ```
 Aws.config.update({
@@ -69,7 +70,7 @@ Attributes is most priority of that is nodes.
 ```
 
 - Create node attributes in JSON format
-- nodes/node.example.com.json
+- nodes/sample/node.example.com.json
 ```
 {
   "run_list": [
@@ -95,18 +96,30 @@ Attributes is most priority of that is nodes.
 }
 ```
 
-- Task list
+### How to Change Target
+- You can select a directory under the `nodes` as a target
+```
+$ ls nodes/sample
+node.example.com.json
+$ rake -T sample
+ INFO : Changed target mode 'sample'
+rake itamae:node # Itamae to node.example.com
+rake itamae:all # Itamae to all nodes
+```
+
+### Show Task list
 ```
 $ rake -T
 rake itamae:node # Itamae to node.example.com
+rake itamae:all # Itamae to all nodes
 ```
 
-- Run itamae task
+### Run itamae task
 ```
 $ rake itamae:node
 Run Itamae to "node.example.com"
 Run List to "_base, docker"
-bundle exec itamae ssh -h node.example.com -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/node.example.com.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
+bundle exec itamae ssh -h node.example.com -u ec2-user -p 22 -i keys/amazonaws.pem -j tmp-nodes/sample/node.example.com.json --shell=bash site-cookbooks/_base/_base/recipes/default.rb site-cookbooks/a_layer/httpd/recipes/default.rb
 itamae process ...
 ```
 - Results example of attribute has been applied
