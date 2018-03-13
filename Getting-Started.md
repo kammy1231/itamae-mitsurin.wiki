@@ -148,7 +148,7 @@ $ cat tmp-nodes/node.example.com.json
 - Node you run the itamae will Serverspec is executable
 - specfile: site-cookbooks/a_layer/docker/spec/default_spec.rb
 ```
-$ rake spec:node-example
+$ rake spec:node
 Run Serverspec to "node.example.com"
 Run List to "_base, docker"
 No examples found.
