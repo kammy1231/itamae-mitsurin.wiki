@@ -50,10 +50,10 @@ Aws.config.update({
 ```
 
 ## Node Attributes
-Attribute of the application order, `recipes <-> recipes -> environments -> nodes`   
-Attribute is most priority of that is node JSON.
-- environments
-Create environment attributes in JSON format
+Attributes of the application order, `recipes <-> recipes -> environments -> nodes`   
+Attributes is most priority of that is nodes.
+
+- Create environment attributes in JSON format
 - environments/env.json
 ```
 {
@@ -68,8 +68,7 @@ Create environment attributes in JSON format
 }
 ```
 
-- nodes
-Create node attributes in JSON format
+- Create node attributes in JSON format
 - nodes/node.example.com.json
 ```
 {
@@ -86,8 +85,7 @@ Create node attributes in JSON format
 }
 ```
 
-- recipes
-Create recipe attributes in JSON format
+- Create recipe attributes in JSON format
 - site-cookbooks/a_layer/docker/attributes/default.json
 ```
 {
