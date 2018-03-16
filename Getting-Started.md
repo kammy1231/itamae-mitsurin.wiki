@@ -34,6 +34,16 @@ $ manaita create cookbook [layer] [cookbook]
 In the case of the example is  
 `a_layer_recipes -> b_layer_recipes -> c_layer_recipes -> z_itamae_recipes`
 
+## Tips for git user
+- It is the contents of `.gitignore`
+```
+tmp-nodes/
+logs/
+Project.json
+!.keep
+.ruby-version
+```
+
 ## Use AWS resouces
 - using awscli
 ```
